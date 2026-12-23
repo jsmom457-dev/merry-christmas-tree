@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+  <meta name="theme-color" content="#f8efe1">
+  <meta name="description" content="내 트리를 만들어 링크를 보내면, 친구들이 올해의 추억을 달아 줘요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="크리스마스 캡슐 편지">
+  <meta property="og:description" content="내 트리를 만들어 링크를 보내면, 친구들이 올해의 추억을 달아 줘요.">
+  <meta property="og:image" content="/a/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/a/icon.png">
+  <link rel="apple-touch-icon" href="/a/icon.png">
+  <title>크리스마스 캡슐 편지</title>
+  <link rel="stylesheet" href="/style.css?v=14">
+  <script type="module" src="/js/main.js?v=14"></script>
+</head>
+<body>
+<main id="app" data-layout-revision="14" aria-label="크리스마스 캡슐 편지">
+
+<section class="sc on" id="home"><div class="st low">
+  <img class="big" src="/a/bigtree.webp" alt="">
+  <h1><img class="ti" src="/a/title.webp" alt="Merry Christmas"></h1>
+  <p id="whose" class="whose"></p>
+  <div id="menu">
+    <label class="sr" for="name">내 이름</label>
+    <input id="name" class="in" maxlength="20" placeholder="이름 작성" autocomplete="off" enterkeyhint="done" style="top:604px">
+    <button class="btn" id="b1" style="top:660px" disabled>불러오는 중…</button>
+    <button class="btn sub" id="b2" style="top:716px" hidden></button>
+  </div>
+  <form id="auth" hidden>
+    <div id="s1"><label class="sr" for="tname">트리 주인 이름</label><input id="tname" class="in" maxlength="20" placeholder="이름 작성" autocomplete="nickname" style="top:660px"></div>
+    
+    <button class="btn" id="asend" style="top:716px"></button>
+    
+    
+  </form>
+</div></section>
+
+<section class="sc" id="gacha"><div class="st">
+  
+  <img class="ti" src="/a/title.webp" alt="Merry Christmas">
+  <div id="mach"><img src="/a/machine.webp" alt="">
+    <div id="chute"><img src="/a/chutecap.webp" alt=""></div>
+    <button id="knob" aria-label="레버 돌리기"><img src="/a/knob.webp" alt=""></button></div>
+  <p id="hint" role="status"></p>
+</div>
+<div id="pop"><div id="dim"></div><div class="st">
+  <img class="half" id="hb" src="/a/cap_b.webp" alt=""><img class="half" id="ht" src="/a/cap_t.webp" alt="">
+  <button id="cap" aria-label="캡슐 열기" tabindex="-1"><img src="/a/cap.webp" alt=""></button>
+  <div id="sparks"></div></div></div>
+</section>
+
+<section class="sc" id="tree"><div class="st low">
+  
+  <img class="ti" src="/a/title.webp" alt="Merry Christmas">
+  <p id="whose2" class="whose"></p>
+  <div id="grove">
+    <img class="big" src="/a/bigtree.webp" alt="">
+    <p id="none" hidden></p>
+    <div id="orns"></div><nav class="pages" id="pages" aria-label="장식 페이지" hidden><button id="prev" aria-label="이전 장식">‹</button><span id="page-label"></span><button id="next" aria-label="다음 장식">›</button></nav>
+  </div>
+  <button class="btn" id="tb"></button>
+  <button class="chip" id="logout" type="button" hidden>로그아웃</button>
+  
+</div></section>
+
+<section class="sc" id="letter"><div class="shade"></div><div class="st">
+  
+  <h2 id="q"><span></span></h2>
+  <div id="card"><img alt=""><div id="box"><div id="fit"><textarea id="ta" rows="1" maxlength="120" placeholder="텍스트 입력하기" aria-labelledby="q"></textarea><p id="rd"></p><p id="by"></p></div></div></div>
+  <button class="btn" id="ok" style="top:716px"></button>
+  <p id="sub"></p>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+</main>
+</body>
+</html>

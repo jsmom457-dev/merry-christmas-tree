@@ -1,0 +1,143 @@
+@font-face{font-family:Paperlogy;src:url(/a/Paperlogy-4Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(/a/Paperlogy-5Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{color-scheme:light;--ink:#48230c;--red:#bc5b4e;--peach:#ffe5cc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#e9dcc8;color:var(--ink);font:500 16px/1.45 Paperlogy,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #1c4fb0;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#app{position:relative;height:100dvh;margin:auto;overflow:hidden;background:#f8efe1 url(/a/bg.webp) center/cover}
+.sc{position:absolute;top:0;right:0;bottom:0;left:0;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
+.sc.on{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .35s}
+.st{position:absolute;left:50%;top:50%;width:402px;height:874px;margin:-437px 0 0 -201px;transform:scale(var(--s,1))}
+.st.low{top:auto;bottom:0;margin-top:0;transform-origin:50% 100%}
+.st>*,#menu>*,#auth>*,#grove>*,#mach>*{position:absolute}
+.st img{display:block;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.st>#menu,.st>#auth,.st>#grove{top:0;right:0;bottom:0;left:0}
+h1,h2,p{margin:0;font-weight:500}
+h1{left:0;top:0}
+.ti{position:absolute;left:66px;top:54px;width:270px;height:auto}
+.big{left:-150px;top:206px;width:702px;height:667px}
+.low .whose{left:0;right:0;top:176px;text-align:center;font-weight:400;font-size:17px;color:var(--red)}
+.btn{left:61px;width:280px;height:52px;display:flex;justify-content:center;align-items:center;padding:0 16px;border-radius:20px;background:var(--red);color:#fff;font-size:20px;transition:opacity .2s,transform .1s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:default}
+.btn.sub{background:var(--peach);color:#a8483c}
+.in{left:61px;width:280px;height:44px;border:0;border-radius:20px;background:#e0e0e0;text-align:center;font-size:16px;padding:0 16px}
+.in::placeholder{color:#6d5444;opacity:1}
+/* 트리 만들기·공유 화면은 피그마에서 조금 더 아래 */
+.down .big{top:215px}
+#s1>*,#s2>*{position:absolute}
+.chip{left:101px;width:200px;top:810px;height:44px;border-radius:20px;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 5px #14300f,0 0 2px #14300f}
+.nav{top:22px;height:44px;padding:0 14px;border-radius:20px;background:#f8efe1;color:#8d3b30;font-size:16px;z-index:2}
+.nav.l{left:12px}.nav.r{right:12px}
+.shade{position:absolute;top:0;right:0;bottom:0;left:0;background:#0003}
+.toast{position:absolute;left:50%;bottom:36%;transform:translateX(-50%);width:max-content;max-width:88%;padding:11px 18px;border-radius:18px;background:var(--ink);color:#fff;font-size:15px;text-align:center;word-break:keep-all;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+.toast.on{opacity:1}
+
+#mach{left:0;top:177px;width:402.35px;height:595.3px;transform-origin:50% 95%}
+#mach>img{left:0;top:0;width:100%}
+#knob{left:148px;top:361px;width:98px;height:98px;border-radius:50%}
+#knob img{width:82.4px;margin:8.4px auto auto 8.2px}
+#chute{left:163px;top:465px;width:68px;height:80px;border-radius:34px 34px 0 0;overflow:hidden}
+#chute img{position:absolute;left:2.7px;top:17.9px;width:64.3px;opacity:0}
+#hint{left:0;right:0;top:761px;text-align:center;font-weight:400;font-size:18px;color:#4c0e0e}
+#pop{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none}#pop.on{pointer-events:auto}
+#dim{position:absolute;top:0;right:0;bottom:0;left:0;background:#0009;opacity:0}
+#cap,.half{opacity:0}
+#cap{left:37.9px;top:285.9px;width:317.1px;height:317.1px;border-radius:50%}
+#cap img{width:100%}
+.half{left:-2.7px;top:233.3px;width:407.4px}
+.spark{position:absolute;left:189px;top:425px;width:26px;height:26px;opacity:0;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 97%,50% 77%,19% 97%,29% 61%,0 38%,37% 35%)}
+
+#grove{transform:translateY(6px) scale(var(--grove-scale,1.02));transform-origin:50% 100%}
+#orns{top:0;right:0;bottom:0;left:0;pointer-events:none}
+.orn{position:absolute;pointer-events:auto;transform-origin:var(--ox,50%) 4%;filter:drop-shadow(0 3px 3px #1b331780)}
+/* Animate the image separately from its clickable button/flight animation. */
+.orn img{width:100%;transform-origin:var(--ox,50%) 4%;animation:sway 2.4s ease-in-out infinite alternate;animation-delay:var(--d,0s);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.orn.flying img{animation:none;transform:none}
+@keyframes sway{from{transform:translate3d(-.5px,0,0) rotate(-4.5deg)}to{transform:translate3d(.5px,0,0) rotate(4.5deg)}}
+@media(hover:hover) and (pointer:fine){.orn:hover img{animation-duration:1.8s}}
+#tb{top:716px;z-index:5}
+#tree.down #tb{top:calc(716px - var(--owner-lift,0px))}
+#logout{top:calc(768px - var(--owner-lift,0px));z-index:5;font-size:19px;line-height:1.2;font-weight:500;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;touch-action:manipulation}
+#none{left:60px;width:282px;top:530px;text-align:center;color:#fff;font-size:18px;text-shadow:0 1px 6px #14300f,0 0 2px #14300f;word-break:keep-all}
+
+#letter{z-index:4;background:url(/a/bg.webp) center/cover}
+#q{left:24px;right:24px;top:76px;height:80px;display:grid;place-items:center;text-align:center;font-weight:400;font-size:22px;line-height:1.35;color:#4c0e0e;word-break:keep-all;text-wrap:balance}
+#q span{background:#c8c0b3;border-radius:10px;padding:0 8px}
+#card img{width:100%}
+#box{position:absolute}
+#fit{position:absolute;left:0;top:0;transform-origin:0 0}
+#ta,#rd{display:block;width:100%;margin:0;padding:0;border:0;background:none;resize:none;overflow:hidden;font-size:16px;line-height:1.45;text-align:center;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;outline:0}
+#ta::placeholder{color:#48230c80;-webkit-text-fill-color:#48230c80;opacity:1}
+#by{margin-top:6px;text-align:center;font-weight:400;font-size:14px;color:#48230ca3}
+#sub{left:50%;transform:translateX(-50%);width:max-content;padding:2px 12px;border-radius:14px;background:#c8c0b3;top:779px;font-size:15px}
+#off{left:111px;width:180px;top:811px;height:44px;border-radius:20px;background:#c8c0b3;color:#7a2c23;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+/* Still show restrained ornament motion on phones using reduced-motion settings. */
+@keyframes sway-gentle{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@media(prefers-reduced-motion:reduce){.orn:not(.flying) img{animation-name:sway-gentle;animation-duration:3.8s}}
+
+/* Imported reference artwork and 402×874 layout, with touch and safe-area fixes. */
+html,body{width:100%;height:100%;min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+body{padding:0;margin:0}
+/* Full-bleed surface; never reserve a separate strip for the home-indicator safe area.
+   The artwork is still uniformly scaled, and the safe areas constrain interactive content only. */
+#app{
+ --viewport-fallback:100vh;
+ --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+ --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
+ --keyboard-shift:0px;--stage-top:0px;
+ position:fixed;top:0;left:50%;transform:translateX(-50%);margin:0;
+ width:min(100%,calc(var(--viewport-height,var(--viewport-fallback)) * .74));
+ height:var(--viewport-height,var(--viewport-fallback));
+ overflow:hidden;isolation:isolate;
+}
+@supports(height:100dvh){#app{--viewport-fallback:100dvh}}
+@media(max-width:767px),(pointer:coarse){
+ html,body{background:#f8efe1 url(/a/bg.webp) center/cover no-repeat fixed}
+ #app{left:0;transform:none;width:100%}
+}
+/* One-pixel artwork bleed prevents a hairline below the tree. */
+.st.low .big{top:207px}.down .st.low .big{top:215px}
+/* The supplied screenshot marks the title higher and the tree filling from below the title to the bottom. */
+.st.low .ti{top:calc(54px + var(--header-safe-shift,0px) - var(--header-shift,0px))}
+.st.low .whose{top:calc(176px + var(--header-safe-shift,0px) - var(--header-shift,0px))}
+#gacha .ti{top:calc(54px + var(--header-safe-shift,0px) - var(--center-shift,0px))}
+#home .big{transform:translateY(6px) scale(var(--grove-scale,1.02));transform-origin:50% 100%}
+
+
+.st{transform:translateY(var(--keyboard-shift,0px)) scale(var(--s,1))}
+.in:focus,.in:focus-visible,#ta:focus,#ta:focus-visible,#knob:hover,#knob:focus,#knob:focus-visible{outline:0;box-shadow:none;background-clip:padding-box}
+#knob,#cap{appearance:none;-webkit-appearance:none;touch-action:manipulation;background:transparent}
+#knob img{position:absolute;left:0;top:0;pointer-events:none}
+#card img{height:100%;object-fit:contain}
+#rd.editable{cursor:text}
+#rd.editable:focus-visible{outline:0;text-decoration:underline;text-decoration-color:#bc5b4e80;text-underline-offset:3px}
+#card,#box,#fit{overflow-wrap:anywhere}
+#pop .half,#pop #cap,#chute img,#knob img,#mach{will-change:transform,opacity}
+.pages{top:228px;left:148px;width:106px;display:flex;align-items:center;justify-content:center;background:#f8efe1d9;border-radius:20px;z-index:6;gap:6px;font-size:13px;color:var(--red)}
+.pages button{font-size:23px;width:30px;height:32px;color:var(--red)}
+.pages button:disabled{opacity:.35;cursor:default}
+#b2[hidden],#name[hidden]{display:none!important}
+
+/* Figma 2054:1599 — x:81, w:240, h:36, r:20, Paperlogy Regular 14. */
+.toast.at-top{
+ top:max(calc(70px * var(--s,1)),calc(var(--safe-top,0px) + 8px));bottom:auto;
+ min-width:min(calc(240px * var(--s,1)),calc(100% - 24px));max-width:calc(100% - 24px);
+ width:max-content;min-height:calc(36px * var(--s,1));height:auto;
+ display:flex;align-items:center;justify-content:center;
+ padding:calc(6px * var(--s,1)) calc(14px * var(--s,1));
+ border-radius:calc(20px * var(--s,1));background:#bc5b4e;color:#fff;
+ font-family:Paperlogy,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+ font-weight:400;font-size:calc(14px * var(--s,1));line-height:1.45;z-index:20;
+}
+/* Figma 2017:4097, 4109, 4103, 4857, 4858 and 4084. */
+#ta,#rd{color:#48230c;-webkit-text-fill-color:#48230c;font-weight:500}
+#by{color:#48230ca3;-webkit-text-fill-color:#48230ca3;font-weight:400}
+
+/* Buttons preserve their centers and label positions. Keep the two-button guest stack separated. */
+#menu.two-buttons #b1{top:656px!important}
+#menu.two-buttons #name{top:598px!important}
